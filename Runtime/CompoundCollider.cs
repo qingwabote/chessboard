@@ -33,7 +33,7 @@ namespace Unity.Physics
 
             public Collider* GetColliderPtr()
             {
-                var p = (Child*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref this);
+                var p = (Child*)UnsafeUtility.AddressOf(ref this);
                 return p->Type == ColliderType.Box ? (Collider*)&p->Box : (Collider*)&p->Sphere;
             }
         }
@@ -47,7 +47,7 @@ namespace Unity.Physics
         {
             get
             {
-                var p = (CompoundCollider*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref this);
+                var p = (CompoundCollider*)UnsafeUtility.AddressOf(ref this);
                 return (Child*)((byte*)p + sizeof(CompoundCollider));
             }
         }

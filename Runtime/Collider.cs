@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Unity.Collections.LowLevel.Unsafe;
 using Unity.Entities;
 using Unity.Mathematics;
 
@@ -70,7 +71,7 @@ namespace Unity.Physics
 
         public BlobAssetReference<Collider> Clone()
         {
-            var ptr = (Collider*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref this);
+            var ptr = (Collider*)UnsafeUtility.AddressOf(ref this);
             return BlobAssetReference<Collider>.Create(ptr, SizeOf(ptr));
         }
 
